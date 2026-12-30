@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0d12"><title>GREATNESS REWARDS</title>
+<style>
+:root{--bg:#0c0d12;--panel:#171923;--panel2:#202331;--gold:#e8bd58;--text:#f6f6fa;--muted:#a7a9b8;--line:#303342}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:1080px;margin:auto;padding:0 18px}.top{position:sticky;top:0;background:#101117ed;border-bottom:1px solid var(--line);z-index:4}
+.nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;letter-spacing:.08em;color:var(--gold)}
+button{border:0;border-radius:11px;padding:11px 15px;font-weight:750;cursor:pointer}.primary{background:var(--gold);color:#19150a}.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--text)}button:disabled{opacity:.45;cursor:not-allowed}
+.hero{padding:48px 0 25px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.16em;font-weight:800}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.02;letter-spacing:-.04em;margin:12px 0}h1 em{font-style:normal;color:var(--gold)}p,.muted{color:var(--muted)}
+.art{border:1px solid #554628;border-radius:22px;padding:24px;min-height:210px;background:radial-gradient(circle at 80% 20%,#5d4924,transparent 40%),linear-gradient(145deg,#242333,#13151d);display:flex;flex-direction:column;justify-content:space-between;font-size:24px;font-weight:800}
+.notice{margin:12px 0 24px;padding:12px 14px;background:#292316;border:1px solid #5a4824;border-radius:12px;color:#f4dda5;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.card .emoji{font-size:27px}.card h3{margin:8px 0 3px}.card p{font-size:13px;min-height:42px}.card button{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text)}
+.section{margin:30px 0}.section h2{font-size:22px;margin:0 0 14px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.wallet{font-size:26px;color:var(--gold);font-weight:800}
+input{display:block;width:100%;padding:12px;margin:7px 0 12px;border-radius:10px;background:#0e1017;color:white;border:1px solid var(--line)}label{font-size:13px;color:var(--muted)}
+#account{display:none}.auth{max-width:440px}.auth-actions{display:flex;gap:8px}.auth-actions button{flex:1}
+.status{min-height:22px;color:#f4dda5;font-size:13px}.activity{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+footer{border-top:1px solid var(--line);margin-top:42px;padding:22px 0 32px;color:var(--muted);font-size:12px}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:32px}.grid{grid-template-columns:1fr}.nav{height:60px}.art{min-height:165px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap nav"><div class="brand">✦ GREATNESS REWARDS</div><div id="navActions"><button class="secondary" id="navLogin">Log in</button> <button class="primary" id="navJoin">Join free</button></div><div id="navUser" hidden><button class="secondary" id="logout">Log out</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">WATCH • PLAY • LISTEN • DISCOVER</div><h1>Make your free time<br><em>more rewarding.</em></h1><p>Explore entertainment, discover creators and try casual games in one place.</p><button class="primary" id="heroJoin">Create free account</button></div><div class="art"><div>▶︎　♫　🎮</div><div>YOUR ENTERTAINMENT HUB<br><span style="color:var(--gold)">Discover something good.</span></div></div></section>
+<div class="notice"><b>Preview launch:</b> This version supports Supabase account registration/login after setup. Points are demo-only. Cash rewards, deposits and withdrawals are not enabled.</div>
+<section id="authPanel" class="section panel auth">
+<h2 id="authTitle">Create your account</h2><p id="authHelp">Register with your email address. Confirm your email if Supabase requires it.</p>
+<form id="authForm"><label>Full name<input id="fullName" autocomplete="name" placeholder="Your full name"></label><label>Email address<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label><label>Password<input id="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"></label><div class="auth-actions"><button class="primary" id="submitAuth" type="submit">Create account</button><button class="secondary" id="switchAuth" type="button">I have an account</button></div></form><div class="status" id="authStatus" role="status"></div>
+</section>
+<section id="account" class="section panel">
+<div class="row"><div><div class="muted">Welcome back</div><h2 id="welcome" style="margin:2px 0">Member</h2></div><div style="text-align:right"><div class="muted">Demo points</div><div class="wallet" id="points">0</div></div></div>
+<p class="muted">Your points are sample points only and cannot be exchanged for cash.</p>
+<div class="activity"><span>Account status</span><b>Registered</b></div><div class="activity"><span>Cash withdrawal</span><b>Not enabled</b></div>
+</section>
+<section class="section"><h2>Explore activities</h2><div class="grid">
+<article class="card"><div class="emoji">🎬</div><h3>Watch videos</h3><p>Discover trailers, creator videos and permitted promotional content.</p><button data-activity="Videos">Explore videos</button></article>
+<article class="card"><div class="emoji">🎮</div><h3>Play games</h3><p>Try casual games and sample challenges for fun.</p><button data-activity="Games">Explore games</button></article>
+<article class="card"><div class="emoji">🎧</div><h3>Discover music</h3><p>Find artists, previews and music shared with permission.</p><button data-activity="Music">Explore music</button></article>
+</div></section>
+<section class="section panel"><h2>How rewards will work</h2><p>Rewards can only be introduced after the business has genuine sponsor or advertising revenue, clear published rules, fraud controls and lawful payment arrangements. Never promise guaranteed income for simply registering.</p></section>
+</main>
+<footer><div class="wrap">© 2026 GREATNESS REWARDS. All rights reserved. This is an early-stage platform. Entertainment content must be licensed. Review the privacy notice and terms before inviting members.</div></footer>
+<script type="module" src="./app.js"></script>
+</body></html>
